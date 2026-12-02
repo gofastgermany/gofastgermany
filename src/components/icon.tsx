@@ -22,6 +22,11 @@ const paths = {
   chevron: "m8 10 4 4 4-4",
   menu: "M4 6h16M4 12h16M4 18h16",
   close: "m6 6 12 12M6 18 18 6",
+  pause: "M9 5v14M15 5v14",
+  play: "m8 4 12 8-12 8V4Z",
+  tiktok: "M14 3h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.7V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3Z",
+  facebook: "M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A24 24 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v9",
+  instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm1 9a4 4 0 1 0 8 0 4 4 0 0 0-8 0Zm9-5h.01",
 } as const;
 
 export type IconName = keyof typeof paths;

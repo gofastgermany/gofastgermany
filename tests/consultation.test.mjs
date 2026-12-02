@@ -42,7 +42,8 @@ try {
   assert.equal(providerCalls[0][0],'https://api.resend.com/emails');
   const outbound=JSON.parse(providerCalls[0][1].body);
   assert.deepEqual(outbound.to,['owner@example.invalid']);assert.equal(outbound.reply_to,payload.email);
-  assert(outbound.subject.includes('Muhammad Tayyab'));assert(!outbound.subject.includes('Someone else'));
+  assert(outbound.subject.includes('GOFASTGERMANY Team'));assert(!outbound.subject.includes('Someone else'));
+  assert(outbound.text.includes('New consultation request for GOFASTGERMANY Team'));
   assert(outbound.text.includes(payload.qualification));assert(outbound.text.includes(payload.date));assert(outbound.text.includes('Europe/Berlin'));
   assert.equal(providerCalls[0][1].headers['Idempotency-Key'],'consultation/'+payload.submissionId);
   await POST(request(payload));assert.equal(providerCalls[0][1].headers['Idempotency-Key'],providerCalls[1][1].headers['Idempotency-Key']);

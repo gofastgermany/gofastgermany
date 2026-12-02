@@ -6,14 +6,11 @@ import { ActionButton, Header, SiteProvider } from "@/components/site-interactio
 import { siteConfig } from "@/lib/site-config";
 import { SuccessStoryCard } from "@/components/success-story-card";
 import { successStories } from "@/lib/success-stories";
-
-const services: { title: string; icon: IconName; description: string; bullets: string[] }[] = [
-  { title: "Study Visa", icon: "passport", description: "Complete visa guidance — from documentation to interview preparation.", bullets: ["Organize your application documents", "Understand the application process", "Prepare confidently for your interview"] },
-  { title: "Bachelor’s Admissions", icon: "graduation", description: "Find the right bachelor’s program, meet admission requirements, and apply with confidence.", bullets: ["Explore courses that match your interests", "Review academic and language requirements", "Build a clear application timeline"] },
-  { title: "Master’s Admissions", icon: "graduation", description: "Personalized support for selecting, shortlisting, and applying to the best master’s programs in Germany.", bullets: ["Shortlist programs for your background", "Prepare a strong application", "Keep track of deadlines and next steps"] },
-  { title: "Ausbildung Guidance", icon: "gear", description: "Get step-by-step support for vocational training (Ausbildung) — applications, contracts, and visa.", bullets: ["Explore vocational training options", "Get support with application preparation", "Plan your next steps with an advisor"] },
-  { title: "Opportunity Card", icon: "card", description: "Your pathway to Germany for job search and career opportunities — eligibility, documents, and application support.", bullets: ["Arrange an individual profile review", "Organize supporting documents", "Discuss your career plans in Germany"] },
-];
+import { ServiceCard } from "@/components/service-card";
+import { services } from "@/lib/services";
+import { AnimatedCounter } from "@/components/animated-counter";
+import { SocialLinks } from "@/components/social-links";
+import { ServiceOfferings } from "@/components/service-offerings";
 
 const benefits: { title: string; description: string; icon: IconName }[] = [
   { title: "Personalized Guidance", description: "Tailored advice based on your profile, goals, and timeline.", icon: "person" },
@@ -49,7 +46,7 @@ export default function Home() {
         <div className="container hero-inner"><div className="hero-copy">
           <h1 id="hero-title">Your Future in<br /><span className="highlight">Germany</span><br />Starts Here</h1>
           <p>Expert guidance for Study Visa, Bachelor’s,<br className="desktop-break" /> Master’s, Ausbildung and<br className="desktop-break" /> Opportunity Card.</p>
-          <div className="hero-actions"><ActionButton kind="eligibility">Check Your Eligibility</ActionButton><a href="#services" className="button button-outline">Explore Services</a></div>
+          <div className="hero-actions"><ActionButton kind="eligibility">Check Your Eligibility</ActionButton><Link href="/services/" className="button button-outline">Explore Services</Link></div>
           <div className="hero-footnote"><span className="german-flag" />Study <b>·</b> Train <b>·</b> Work <b>·</b> Build Your Career in Germany</div>
         </div>
         <div className="hero-badge badge-study"><Icon name="graduation" /><span>Study in<br />Germany</span></div>
@@ -59,8 +56,10 @@ export default function Home() {
         <svg className="german-ribbon" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180C360 200 510 100 900 0v55C540 140 350 220 0 210Z" fill="#20232a"/><path d="M0 210C350 220 540 140 900 55v35C540 175 350 255 0 245Z" fill="#d72d30"/><path d="M0 245C350 255 540 175 900 90v35C540 210 350 290 0 280Z" fill="#f8c526"/></svg>
       </section>
 
+      <ServiceOfferings services={services.map(({ slug, title }) => ({ slug, title }))} />
+
       <div className="container stats-grid" aria-label="Our experience and support">
-        {([{ icon: "users", value: "700+", label: "Students Guided" }, { icon: "calendar", value: "5+", label: "Years Experience" }, { icon: "chat", value: "Fast", label: "WhatsApp Support" }, { icon: "layers", value: "End-to-End", label: "Guidance" }] as const).map(stat => <div className="stat-card" key={stat.label}><span className="icon-circle"><Icon name={stat.icon} /></span><div><strong>{stat.value}</strong><span>{stat.label}</span></div></div>)}
+        {([{ icon: "users", value: 470, label: "Students Guided" }, { icon: "calendar", value: 5, label: "Years Experience" }, { icon: "chat", value: "Fast", label: "WhatsApp Support" }, { icon: "layers", value: "End-to-End", label: "Guidance" }] as const).map(stat => <div className="stat-card" key={stat.label}><span className="icon-circle"><Icon name={stat.icon} /></span><div><strong>{typeof stat.value === "number" ? <AnimatedCounter value={stat.value} suffix="+" /> : stat.value}</strong><span>{stat.label}</span></div></div>)}
       </div>
 
       <section className="section container tools-section" id="tools">
@@ -74,7 +73,18 @@ export default function Home() {
 
       <section className="section container services-section" id="services">
         <SectionHeading title="Our Core Services" description="Comprehensive support for your study, training, and career journey in Germany." />
-        <div className="services-grid">{services.map((service, i) => <article className={`service-card service-${i}`} key={service.title}><span className="service-number">{String(i + 1).padStart(2, "0")}</span><Icon name={service.icon} className="service-icon" /><div><h3>{service.title}</h3><p>{service.description}</p><ActionButton kind="service" title={service.title} description={service.description} bullets={service.bullets} className="text-link">Learn More <span aria-hidden="true">+</span></ActionButton></div></article>)}</div>
+        <div className="services-grid">{services.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}</div>
+      </section>
+
+      <section className="section container experts-section" id="experts" aria-labelledby="experts-title">
+        <div className="experts-heading"><span className="experts-kicker">The people behind GOFASTGERMANY</span><h2 id="experts-title">Experts at <span>Your Service</span></h2><p>Personal guidance for your study, training, and career journey in Germany.</p></div>
+        <article className="expert-card">
+          <div className="expert-photo"><Image src="/images/ceo.webp" alt="Muhammad Tayyab, CEO of GOFASTGERMANY" fill sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1100px) 40vw, 430px" /><span className="expert-photo-badge"><Icon name="users" />Your Germany guidance team</span></div>
+          <div className="expert-copy"><span className="expert-intro">Meet your advisor</span><h3>Muhammad Tayyab</h3><p className="expert-role">CEO, GOFASTGERMANY</p><p className="expert-description">Your plans deserve a clear path forward. Together with the GOFASTGERMANY team, Muhammad Tayyab helps you explore your options, prepare your documents, and take your next step towards Germany with confidence.</p>
+            <ul className="expert-specialties"><li><Icon name="check" />Study &amp; university admissions</li><li><Icon name="check" />Visa &amp; documentation guidance</li><li><Icon name="check" />Ausbildung &amp; career pathways</li></ul>
+            <ActionButton kind="consultation" className="button button-yellow expert-booking">Book a session with GOFASTGERMANY Team <Icon name="calendar" /></ActionButton>
+          </div>
+        </article>
       </section>
 
       <section className="section container about-section" id="about">
@@ -102,6 +112,6 @@ export default function Home() {
 
       <section className="container consultation-section" id="contact"><div className="consultation-banner"><div className="gate-image"><Image src="/images/brandenburg-gate.jpg" alt="The illuminated Brandenburg Gate in Berlin at night" fill sizes="(max-width: 700px) 100vw, 50vw" /></div><div className="consultation-copy"><h2>Ready to Start Your<br /><span>Germany Journey?</span></h2><p>Get expert guidance, a clear plan, and end-to-end support to study, train, or build your career in Germany.</p><div className="consultation-actions"><ActionButton kind="consultation">Book a Consultation</ActionButton><a className="button button-outline-light" href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Talk on WhatsApp</a></div></div><div className="banner-ribbon" aria-hidden="true" /></div></section>
     </main>
-    <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Brand light /><p>Your trusted partner for studying, training, and building a career in Germany.</p><a href={siteConfig.whatsappUrl} className="footer-chat" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Let’s talk about your future</a></div><div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About Us</a><Link href="/success-stories/">Success Stories</Link><a href="#resources">Resources & Guides</a><a href="#contact">Contact</a></div><div><h3>Our Services</h3>{services.map(service => <ActionButton key={service.title} kind="service" title={service.title} description={service.description} bullets={service.bullets} className="footer-service">{service.title}</ActionButton>)}</div><div className="footer-contact"><h3>Get in Touch</h3><a href={`mailto:${siteConfig.email}`}><Icon name="mail" />{siteConfig.email}</a><a href={`tel:+${siteConfig.whatsappNumber}`}><Icon name="phone" />{siteConfig.displayPhone}</a><p><Icon name="pin" />Germany & India Support</p><a className="whatsapp-outline" href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} GOFASTGERMANY. All rights reserved.</p><span>Study. Train. Work. Thrive.</span></div></footer>
+    <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Brand light /><p>Your trusted partner for studying, training, and building a career in Germany.</p><a href={siteConfig.whatsappUrl} className="footer-chat" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Let’s talk about your future</a><SocialLinks /></div><div><h3>Quick Links</h3><Link href="/">Home</Link><a href="#about">About Us</a><Link href="/success-stories/">Success Stories</Link><a href="#resources">Resources & Guides</a><Link href="/contact/">Contact</Link></div><div><h3>Our Services</h3>{services.map(service => <Link key={service.slug} href={`/services/${service.slug}/`} className="footer-service">{service.title}</Link>)}</div><div className="footer-contact"><h3>Get in Touch</h3><a href={`mailto:${siteConfig.email}`}><Icon name="mail" />{siteConfig.email}</a><a href={`tel:+${siteConfig.whatsappNumber}`}><Icon name="phone" />{siteConfig.displayPhone}</a><p><Icon name="pin" />Germany & India Support</p><a className="whatsapp-outline" href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} GOFASTGERMANY. All rights reserved.</p><span>Study. Train. Work. Thrive.</span></div></footer>
   </SiteProvider>;
 }

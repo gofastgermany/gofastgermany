@@ -1,5 +1,5 @@
 export const bookingConfig = {
-  consultant: "Muhammad Tayyab",
+  consultant: "GOFASTGERMANY Team",
   sessionName: "Personal consultation",
   durationMinutes: 15,
   timeZone: "Europe/Berlin",

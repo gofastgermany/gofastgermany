@@ -1,6 +1,6 @@
-# GoFast Germany Portfolio
+# GOFASTGERMANY Portfolio
 
-A Next.js App Router website with TypeScript, pre-rendered pages, and consultation/contact email endpoints for Vercel, based on the supplied GoFast Germany designs.
+A Next.js App Router website with TypeScript, pre-rendered pages, and consultation/contact email endpoints for Vercel, based on the supplied GOFASTGERMANY designs.
 
 ## Local development
 
@@ -62,11 +62,11 @@ The repository setup does not create or deploy a Vercel project by itself.
 
 The homepage grade calculator displays the modified Bavarian formula, `1 + 3 × (maximum − obtained) / (maximum − minimum passing)`, and asks for the maximum/best attainable grade, minimum passing grade, and obtained overall grade. All values must use the same scale. It supports both higher-is-better and lower-is-better scales, rejects invalid or out-of-range values and equal endpoints, and clears stale results when inputs change. The result is shown to two decimal places with the substituted calculation; official conversion and rounding belong to the receiving university. Examples do not prescribe a passing threshold for every institution. The Anabin button opens the official database; the assessment dialog also has an Anabin guidance tab without automated recognition checks.
 
-The compact master’s-only eligibility checker uses `src/lib/masters-eligibility.ts` for its 63 subject areas, input validation, and owner-defined preparation rules. Step 1 contains only name, email, and WhatsApp. Step 2 contains exactly five fields: country (Germany), level (master’s), programme, CGPA (0–4), and IELTS. The IELTS dropdown combines No / not yet and Yes with an overall band, so no extra score field is added. **CGPA below 2.0 is red and takes priority. Otherwise, IELTS strictly above 6.5 is green; 6.5 and below, or no IELTS, is grey.** These thresholds are configurable in `mastersAssessmentCriteria`. Results contain a zone, one short paragraph, and the booking action for Muhammad Tayyab.
+The compact master’s-only eligibility checker uses `src/lib/masters-eligibility.ts` for its 63 subject areas, input validation, and owner-defined preparation rules. Step 1 contains only name, email, and WhatsApp. Step 2 contains exactly five fields: country (Germany), level (master’s), programme, CGPA (0–4), and IELTS. The IELTS dropdown combines No / not yet and Yes with an overall band, so no extra score field is added. **CGPA below 2.0 is red and takes priority. Otherwise, IELTS strictly above 6.5 is green; 6.5 and below, or no IELTS, is grey.** These thresholds are configurable in `mastersAssessmentCriteria`. Results contain a zone, one short paragraph, and the booking action for the GOFASTGERMANY team.
 
 These colours describe preparation, not official admission eligibility or acceptance chances; the result includes a short note to that effect. The checker does not collect or assess qualification status, recognition, subject fit, or individual IELTS bands. Each university sets its actual requirements. Labels such as MBBS/LLB/BBA represent subject backgrounds, not promised German master’s offerings. Input stays in component memory, persists when switching tool tabs, and is cleared when the dialog closes. Nothing is saved in browser storage, submitted to an endpoint, or emailed automatically by this checker.
 
-Consultation buttons open `/book-consultation/`. There is one session option: **Book a session with Muhammad Tayyab**. Visitors choose a preferred day and 15-minute time window, then provide their name, email, WhatsApp, highest qualification, destination, desired program, and an optional message. The contact section still uses `gofastgermany@gmail.com` and WhatsApp `+49 1577 8426688`.
+Consultation buttons open `/book-consultation/`. There is one session option: **Book a session with GOFASTGERMANY Team**. Visitors choose a preferred day and 15-minute time window, then provide their name, email, WhatsApp, highest qualification, destination, desired program, and an optional message. The contact section still uses `gofastgermany@gmail.com` and WhatsApp `+49 1577 8426688`.
 
 ## Connect Resend email
 
@@ -90,7 +90,7 @@ Never prefix email credentials with `NEXT_PUBLIC_` or put the API key in client 
 
 The recipient can be a Gmail inbox. The **sender** must use a domain verified in Resend; using a visitor’s address as the sender is not supported. The visitor’s address is set as `reply_to`, so replying to the notification reaches the applicant. Notification email includes every submitted detail and the date/time labeled `Europe/Berlin`. No email is sent to the visitor automatically.
 
-Dates are calculated in Germany’s time zone and start tomorrow. Sundays are disabled. The requested time windows follow the supplied reference and can be edited in `src/lib/booking.ts`. This is an appointment **request**, not a live availability/reservation system: there is no calendar database, capacity lock, payment processing, or CV/receipt upload. Muhammad Tayyab confirms the time directly with the applicant.
+Dates are calculated in Germany’s time zone and start tomorrow. Sundays are disabled. The requested time windows follow the supplied reference and can be edited in `src/lib/booking.ts`. This is an appointment **request**, not a live availability/reservation system: there is no calendar database, capacity lock, payment processing, or CV/receipt upload. The GOFASTGERMANY team confirms the time directly with the applicant.
 
 The endpoint validates input on the server, limits JSON payload size, checks browser origin, uses a hidden spam field, sets a delivery timeout, and sends a stable idempotency key for retries. Resend’s duplicate protection applies within its documented retention window; these checks are not a distributed spam-rate limiter. No applicant details are written to application logs or a database. Delivery success means the email provider accepted the notification, not that an appointment is confirmed or the message reached the inbox.
 

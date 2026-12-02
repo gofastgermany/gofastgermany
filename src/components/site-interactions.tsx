@@ -36,7 +36,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
           <h2 id="dialog-title">{content.title || titles[content.kind]}</h2>
           <p>{content.description}</p>
           <ul className="detail-list">{content.bullets?.map(item => <li key={item}><Icon name="check" />{item}</li>)}</ul>
-          <a className="button button-yellow" href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent(`Hi GoFast Germany, I would like to know more about ${content.title}.`)}`} target="_blank" rel="noopener noreferrer">Discuss with our team <Icon name="chat" /></a>
+          <a className="button button-yellow" href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent(`Hi GOFASTGERMANY, I would like to know more about ${content.title}.`)}`} target="_blank" rel="noopener noreferrer">Discuss with our team <Icon name="chat" /></a>
         </>}
       </div>}
     </dialog>
@@ -45,12 +45,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
 export function Header({ activePage = "home" }: { activePage?: "home" | "blog" | "booking" | "contact" | "stories" | "services" }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const home = activePage === "home" ? "" : "/";
   return <header className="site-header"><div className="container header-inner">
     <Brand />
     <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} /></button>
     <nav id="main-nav" className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation" onClick={e => { if ((e.target as HTMLElement).closest("a,button")) setMenuOpen(false); }}>
-      <a className={activePage === "home" ? "active" : undefined} href={`${home}#home`}>Home</a><Link className={activePage === "services" ? "active" : undefined} aria-current={activePage === "services" ? "page" : undefined} href="/services/">Services</Link><a href={`${home}#about`}>About</a><Link className={activePage === "stories" ? "active" : undefined} aria-current={activePage === "stories" ? "page" : undefined} href="/success-stories/">Success Stories</Link><a className={activePage === "blog" ? "active" : undefined} aria-current={activePage === "blog" ? "page" : undefined} href="/blog/">Blog</a><Link className={activePage === "contact" ? "active" : undefined} aria-current={activePage === "contact" ? "page" : undefined} href="/contact/">Contact</Link>
+      <Link className={activePage === "home" ? "active" : undefined} aria-current={activePage === "home" ? "page" : undefined} href="/">Home</Link><Link className={activePage === "services" ? "active" : undefined} aria-current={activePage === "services" ? "page" : undefined} href="/services/">Services</Link><Link href="/#about">About</Link><Link className={activePage === "stories" ? "active" : undefined} aria-current={activePage === "stories" ? "page" : undefined} href="/success-stories/">Success Stories</Link><Link className={activePage === "blog" ? "active" : undefined} aria-current={activePage === "blog" ? "page" : undefined} href="/blog/">Blog</Link><Link className={activePage === "contact" ? "active" : undefined} aria-current={activePage === "contact" ? "page" : undefined} href="/contact/">Contact</Link>
       <div className="header-actions"><ActionButton kind="eligibility">Check Eligibility</ActionButton><ActionButton kind="consultation" className="button button-dark">Book Consultation</ActionButton></div>
     </nav>
   </div></header>;

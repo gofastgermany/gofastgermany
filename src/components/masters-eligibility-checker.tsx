@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon, type IconName } from "./icon";
-import { isEmail } from "@/lib/booking";
+import { bookingConfig, isEmail } from "@/lib/booking";
 import { assessMastersProfile, ieltsBands, mastersPrograms, validateMastersProfile, type MastersAssessment, type MastersProfile, type ProfileErrors } from "@/lib/masters-eligibility";
 
 type Identity = { name: string; email: string; whatsapp: string };
@@ -72,7 +72,7 @@ export function MastersEligibilityChecker() {
     {step === 3 && result && <div className="assessment-result">
       <h3 className="assessment-sr-only" ref={stepHeading} tabIndex={-1}>Your preparation assessment</h3>
       <div className={`assessment-zone assessment-zone-${result.zone}`} role="status"><span className="assessment-zone-label">{result.zone.toUpperCase()} ZONE</span><p>{result.description}</p></div>
-      <Link className="button button-yellow assessment-primary" href="/book-consultation/"><Icon name="calendar" />Book a Session with Muhammad Tayyab</Link>
+      <Link className="button button-yellow assessment-primary" href="/book-consultation/"><Icon name="calendar" />Book a session with {bookingConfig.consultant}</Link>
       <button className="assessment-edit" type="button" onClick={() => { setResult(null); setStep(2); }}>Edit assessment</button>
     </div>}
     <p className="assessment-footer-note">{step === 3 ? "Initial preparation guide only. Universities decide admission." : "Instant results · No commitment required"}</p>

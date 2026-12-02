@@ -9,8 +9,8 @@ import { siteConfig } from "@/lib/site-config";
 import "./booking.css";
 
 export const metadata: Metadata = {
-  title: "Book a Session with Muhammad Tayyab | GOFASTGERMANY",
-  description: "Request a personal consultation with Muhammad Tayyab. Choose a preferred day and time and tell us about your study or career plans in Germany.",
+  title: `Book a Session with ${bookingConfig.consultant} | GOFASTGERMANY`,
+  description: `Request a personal consultation with ${bookingConfig.consultant}. Choose a preferred day and time and tell us about your study or career plans in Germany.`,
   alternates: { canonical: "/book-consultation/" },
 };
 
